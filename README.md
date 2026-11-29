@@ -6,7 +6,7 @@ Smart Property Rental & Deposit Management - SmartLiving Property
 - รหัสนักศึกษา: 66088226
 - ชื่อ-สกุล: กันณพิช เบ้าศรี
 - เว็บไซต์: https://raccoonkannapit.github.io/CSI301-rental-dapp/
-- Smart Contract (Sepolia): `__ADDRESS__`
+- Smart Contract (Sepolia): `0x0c43f5C97600246b2761d70F8dBDe2fAA82d436f`
 
 ## ฟังก์ชัน
 1. ลงทะเบียนห้องเช่า ค่าเช่า และเงินประกัน
