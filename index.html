@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartLiving Property - สัญญาเช่าและเงินประกัน</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>SmartLiving Property</h1>
+      <p>ระบบจัดการสัญญาเช่าและเงินประกัน (Sepolia)</p>
+    </header>
+
+    <p class="edu-notice">โปรเจกต์การศึกษา CSI301 ใช้ Sepolia testnet เท่านั้น ไม่มีเงินจริง ไม่ขอ seed phrase หรือ private key</p>
+
+    <div class="card">
+      <button id="connect">Connect MetaMask</button>
+      <p><span id="account" class="mono">ยังไม่ได้เชื่อมต่อ</span></p>
+      <p>เงินรอถอนของฉัน: <strong id="credit">-</strong></p>
+      <button id="withdraw" class="secondary">ถอนเงินเข้า Wallet</button>
+      <a id="etherscan" target="_blank" rel="noopener">ดู Smart Contract บน Etherscan</a>
+    </div>
+
+    <nav>
+      <button data-tab="properties" class="active">ห้องเช่า</button>
+      <button data-tab="create">สร้างสัญญา</button>
+      <button data-tab="agreements">สัญญา</button>
+    </nav>
+
+    <p id="status" role="status"></p>
+
+    <section id="tab-properties" class="tab">
+      <div class="card">
+        <h2>ลงทะเบียนห้องเช่า</h2>
+        <form id="propertyForm">
+          <label for="propName">ชื่อห้อง / เลขห้อง</label>
+          <input id="propName" placeholder="อาคาร A ห้อง 101" required maxlength="80">
+          <label for="propRent">ค่าเช่าต่องวด (ETH)</label>
+          <input id="propRent" inputmode="decimal" placeholder="0.002" required>
+          <label for="propDeposit">เงินประกัน (ETH)</label>
+          <input id="propDeposit" inputmode="decimal" placeholder="0.004" required>
+          <button type="submit">ลงทะเบียน</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>ห้องเช่าทั้งหมด</h2>
+        <div id="propertyList">กำลังโหลด...</div>
+      </div>
+    </section>
+
+    <section id="tab-create" class="tab" hidden>
+      <div class="card">
+        <h2>สร้างสัญญาเช่า (เจ้าของห้อง)</h2>
+        <form id="agreementForm">
+          <label for="agProperty">ห้องว่างของฉัน</label>
+          <select id="agProperty" required></select>
+          <label for="agTenant">Wallet ผู้เช่า</label>
+          <input id="agTenant" class="mono" placeholder="0x..." required>
+          <label for="agArbiter">Wallet ผู้ตัดสินข้อพิพาท (ต้องไม่ใช่คู่สัญญา)</label>
+          <input id="agArbiter" class="mono" placeholder="0x..." required>
+          <label for="agStart">วันเริ่มต้น</label>
+          <input id="agStart" type="datetime-local" required>
+          <label for="agEnd">วันสิ้นสุด</label>
+          <input id="agEnd" type="datetime-local" required>
+          <label for="agPeriods">จำนวนงวดค่าเช่า</label>
+          <input id="agPeriods" type="number" min="1" max="60" value="1" required>
+          <label for="agTerms">เงื่อนไขสำคัญ (เปิดเผยบน Blockchain ห้ามใส่ข้อมูลส่วนบุคคล)</label>
+          <textarea id="agTerms" rows="4" required maxlength="500"></textarea>
+          <button type="submit">สร้างสัญญา</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-agreements" class="tab" hidden>
+      <div class="card">
+        <h2>ค้นหาสัญญา</h2>
+        <form id="findForm">
+          <label for="findId">เลขที่สัญญา</label>
+          <input id="findId" type="number" min="1" required>
+          <button type="submit">เปิดดู</button>
+        </form>
+        <button id="loadMine" class="secondary">สัญญาของฉัน</button>
+        <div id="myList"></div>
+      </div>
+      <div id="detail"></div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
